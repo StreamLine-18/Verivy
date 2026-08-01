@@ -8,6 +8,7 @@ A web-based information system to manage the application process for feasibility
 - **Project Management:** Create, edit, submit, and delete project applications.
 - **Document Management:** Upload PDF documents with validation for format and 10MB maximum size.
 - **Approval Workflow:** Reviewers (Penilai) can approve, reject, or request revisions on applications.
+- **QR Document Validator:** Built-in QR scanner to instantly scan, verify, and validate project tracking documents.
 - **Data Export:** Export project data to CSV format.
 - **Database Performance:** Optimized with PostgreSQL, B-Tree indexing on critical columns (status, year, user_id, project_id), and pagination.
 
@@ -87,6 +88,3 @@ To prove that this system can handle tens of thousands of records without perfor
 **Reviewer (Penilai) Account:**
 - **Email:** penilai@test.com
 - **Password:** password
-
-## 📂 Project Structure & Clean Code
-This project adopts PSR-12 coding standards and modular Vue component structuring.
