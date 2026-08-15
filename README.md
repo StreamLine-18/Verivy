@@ -46,7 +46,7 @@ Requires **Docker** and **Docker Compose** installed.
 
 #### 1. Clone the Repository
 ```bash
-git clone git@gitlab.com:StreamLine-18/verivy.git
+git clone https://github.com/StreamLine-18/Verivy.git
 cd verivy
 ```
 
@@ -114,7 +114,7 @@ If you prefer running without Docker:
 
 1. **Clone & Setup Environment:**
    ```bash
-   git clone git@gitlab.com:StreamLine-18/verivy.git
+   git clone https://github.com/StreamLine-18/Verivy.git
    cd verivy
    cp .env.example .env
    ```
