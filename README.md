@@ -1,90 +1,164 @@
-# Management Information System (SIM) - Document Application
+# 🛡️ Verivy —  Document Validation System
 
-A web-based information system to manage the application process for feasibility documents by companies or applicants. This system is designed with a focus on modern UI/UX, high performance, and clean architecture.
+![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel)
+![Vue.js](https://img.shields.io/badge/Vue.js-3.x-4FC08D?style=for-the-badge&logo=vuedotjs)
+![Inertia.js](https://img.shields.io/badge/Inertia.js-Modern-9553E9?style=for-the-badge&logo=inertia)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-DB-4169E1?style=for-the-badge&logo=postgresql)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38B2AC?style=for-the-badge&logo=tailwindcss)
+![Docker](https://img.shields.io/badge/Docker-Sail-2496ED?style=for-the-badge&logo=docker)
+
+**Verivy** is a web application designed to manage, review, and validate project feasibility document applications. It features an approval workflow between Applicants (Pemohon) and Reviewers (Penilai), an analytics dashboard, PDF file uploads, and a QR code scanner for document verification.
+
+---
 
 ## 🚀 Key Features
-- **Authentication & Authorization:** Utilizes Laravel Sanctum with Role-Based Access Control (RBAC) implementation (Pemohon & Penilai).
-- **Interactive Dashboard:** Data visualization using Chart.js with backend query caching.
-- **Project Management:** Create, edit, submit, and delete project applications.
-- **Document Management:** Upload PDF documents with validation for format and 10MB maximum size.
-- **Approval Workflow:** Reviewers (Penilai) can approve, reject, or request revisions on applications.
-- **QR Document Validator:** Built-in QR scanner to instantly scan, verify, and validate project tracking documents.
-- **Data Export:** Export project data to CSV format.
-- **Database Performance:** Optimized with PostgreSQL, B-Tree indexing on critical columns (status, year, user_id, project_id), and pagination.
 
-## 💻 Tech Stack
-- **Backend:** PHP 8.2+, Laravel 12
-- **Frontend:** Vue.js 3 (Composition API), Inertia.js, Tailwind CSS
-- **Database:** PostgreSQL
-- **Development Environment:** Laravel Sail (Docker)
+- 🔒 **Authentication & Authorization (RBAC):** Multi-role access control separating **Pemohon** (*Applicants*) and **Penilai** (*Reviewers*) using Spatie Laravel-Permission.
+- 📊 **Dashboard & Analytics:** Visualizes application stats using Chart.js with backend query caching.
+- 📑 **Project Application Workflow:** Submit, edit, review, request revisions, approve, or reject project applications.
+- 🔍 **QR Code Validator:** Integrated QR scanner to scan and verify project document status.
+- 📁 **Document Management:** Upload PDF feasibility documents with format and size validation (max 10MB).
+- 📤 **Data Export:** Export project list data to CSV.
+- ⚡ **Database Performance:** PostgreSQL setup with B-Tree indexes on frequent query columns (`status`, `year`, `user_id`, `project_id`) and pagination.
 
-## 🛠️ Installation & Setup
+---
 
-Ensure your system has **Docker** and **Docker Compose** installed.
+## 💻 Tech Stack & Architecture
 
-1. **Clone Repository**
+- **Backend Framework:** PHP 8.2+, Laravel 12
+- **Frontend Stack:** Vue.js 3 (Composition API), Inertia.js, Tailwind CSS
+- **Data Visualization & Scanner:** Chart.js, HTML5 QR Scanner
+- **Database Management:** PostgreSQL 16+
+- **Access Control:** Spatie Laravel-Permission & Laravel Sanctum
+- **Dev Environment:** Docker & Laravel Sail
+
+---
+
+## 🛠️ Installation & Setup Guide
+
+Choose either **Option A (Docker Sail)** or **Option B (Standard Local PHP Setup)** depending on your environment.
+
+---
+
+### Option A: Setup via Docker Sail (Recommended)
+
+Requires **Docker** and **Docker Compose** installed.
+
+#### 1. Clone the Repository
+```bash
+git clone git@gitlab.com:StreamLine-18/verivy.git
+cd verivy
+```
+
+#### 2. Configure Environment Variables
+```bash
+cp .env.example .env
+```
+*Make sure `DB_CONNECTION=pgsql` is configured in your `.env` file.*
+
+#### 3. Install Composer Dependencies
+If PHP & Composer are installed locally:
+```bash
+composer install
+```
+If using Docker only:
+- **Linux / macOS / Git Bash:**
+  ```bash
+  docker run --rm \
+      -u "$(id -u):$(id -g)" \
+      -v "$(pwd):/var/www/html" \
+      -w /var/www/html \
+      laravelsail/php82-composer:latest \
+      composer install --ignore-platform-reqs
+  ```
+- **Windows PowerShell:**
+  ```powershell
+  docker run --rm -v "${PWD}:/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
+  ```
+
+#### 4. Start Docker Containers
+```bash
+./vendor/bin/sail up -d
+```
+
+#### 5. Generate Key & Link Storage
+```bash
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan storage:link
+```
+
+#### 6. Run Migrations & Database Seeders
+```bash
+./vendor/bin/sail artisan migrate:fresh --seed
+```
+*Populates default roles, 1 Pemohon, 1 Penilai account, and sample project applications.*
+
+#### 7. Build Frontend Assets
+```bash
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run build
+```
+For local active development with hot-reloading:
+```bash
+./vendor/bin/sail npm run dev
+```
+
+#### 8. Access Application
+Open your browser and visit: [`http://localhost`](http://localhost)
+
+---
+
+### Option B: Standard Local Setup (PHP & PostgreSQL)
+
+If you prefer running without Docker:
+
+1. **Clone & Setup Environment:**
    ```bash
-   git clone git@gitlab.com:StreamLine-18/technical-test.git
-   cd SIM
-   ```
-
-2. **Copy Environment Variables**
-   ```bash
+   git clone git@gitlab.com:StreamLine-18/verivy.git
+   cd verivy
    cp .env.example .env
    ```
-   *Note: Make sure `DB_CONNECTION=pgsql` is set in your `.env`.*
-
-3. **Install Composer Dependencies via Sail Container**
+2. **Install Dependencies & Keys:**
    ```bash
-   docker run --rm \
-       -u "$(id -u):$(id -g)" \
-       -v "$(pwd):/var/www/html" \
-       -w /var/www/html \
-       laravelsail/php82-composer:latest \
-       composer install --ignore-platform-reqs
+   composer install
+   php artisan key:generate
+   php artisan storage:link
    ```
-
-4. **Start Docker Sail**
+3. **Configure Database:**
+   Update `.env` with your local PostgreSQL credentials:
+   ```env
+   DB_CONNECTION=pgsql
+   DB_HOST=127.0.0.1
+   DB_PORT=5432
+   DB_DATABASE=verivy
+   DB_USERNAME=postgres
+   DB_PASSWORD=your_password
+   ```
+4. **Migrate & Seed:**
    ```bash
-   ./vendor/bin/sail up -d
+   php artisan migrate:fresh --seed
    ```
-
-5. **Generate Application Key & Link Storage**
+5. **Compile Assets & Serve:**
    ```bash
-   ./vendor/bin/sail artisan key:generate
-   ./vendor/bin/sail artisan storage:link
+   npm install
+   npm run dev
+   php artisan serve
    ```
+   Visit: [`http://127.0.0.1:8000`](http://127.0.0.1:8000)
 
-6. **Run Migrations & Database Seeders**
-   ```bash
-   ./vendor/bin/sail artisan migrate:fresh --seed
-   ```
-   *The default seeder will generate 1 Pemohon account, 1 Penilai account, and 50 sample projects.*
+---
 
-7. **Install & Compile Frontend Assets**
-   ```bash
-   ./vendor/bin/sail npm install
-   ./vendor/bin/sail npm run build
-   ```
-   *Use `npm run dev` if you want to run the Vite development server.*
+## 🔐 Demo Credentials
 
-8. **Access the Application**
-   Open your browser and navigate to: `http://localhost`
+Use these default credentials generated by the initial database seeder:
 
-## 🧪 Stress Testing Performance
-To prove that this system can handle tens of thousands of records without performance degradation (as per the requirement of 10,000 projects, 1,000 Pemohon, 1,000 Penilai), you can run the dedicated Stress Test Seeder:
+| Role | Email | Password | Access Level |
+| :--- | :--- | :--- | :--- |
+| **Applicant (Pemohon)** | `pemohon@test.com` | `password` | Create, edit, submit projects, upload documents |
+| **Reviewer (Penilai)** | `penilai@test.com` | `password` | Review, approve, request revision, reject, scan QR |
 
-```bash
-./vendor/bin/sail artisan db:seed --class=StressTestSeeder
-```
-*Note: This process may take a few minutes as it generates and batch-inserts tens of thousands of records into PostgreSQL.*
+---
 
-## 🔐 Test Credentials (Default Seeder)
+## 📄 License & Attribution
 
-**Applicant (Pemohon) Account:**
-- **Email:** pemohon@test.com
-- **Password:** password
-
-**Reviewer (Penilai) Account:**
-- **Email:** penilai@test.com
-- **Password:** password
+Developed as a modern portfolio showcase demonstrating full-stack Laravel 12 & Vue 3 application architecture, performance optimization, and document validation workflows.
